@@ -106,6 +106,14 @@ def init_db():
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS seals (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            merkle_root TEXT NOT NULL,
+            leaf_count INTEGER NOT NULL,
+            note TEXT NOT NULL DEFAULT '',
+            manifest_json TEXT NOT NULL
+        );
 
         CREATE INDEX IF NOT EXISTS idx_evidence_case ON evidence(case_id);
         CREATE INDEX IF NOT EXISTS idx_sources_case ON sources(case_id);
@@ -113,4 +121,5 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_events_case_time ON events(case_id, event_time_utc);
         CREATE INDEX IF NOT EXISTS idx_relationships_case ON relationships(case_id);
         CREATE INDEX IF NOT EXISTS idx_notes_updated ON notes(updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_seals_created ON seals(created_at DESC);
         """)

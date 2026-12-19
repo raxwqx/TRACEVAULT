@@ -38,11 +38,13 @@ Lütfen şunları ekle:
 
 TRACEVAULT is a local-first desktop-style application. Relevant reports include
 path traversal in evidence handling, unsafe file writes, SQL injection,
-cross-site scripting in rendered Markdown, and unintended network activity.
+cross-site scripting in rendered Markdown, unintended network activity, and
+flaws in Vault Seal hashing, Merkle proof verification or seal comparison.
 
 TRACEVAULT yerel çalışan bir masaüstü tarzı uygulamadır. Kanıt işlemede yol
 aşımı (path traversal), güvensiz dosya yazımı, SQL enjeksiyonu, işlenen
-Markdown içinde XSS ve istenmeyen ağ etkinliği bu kapsamdadır.
+Markdown içinde XSS, istenmeyen ağ etkinliği ve Kasa Mührü özetleme, Merkle
+kanıt doğrulama veya mühür karşılaştırmasındaki kusurlar bu kapsamdadır.
 
 The Wi-Fi Radar only reads broadcast information exposed by the local wireless
 stack. It is not a password-cracking, packet-capture, or deauthentication tool.
