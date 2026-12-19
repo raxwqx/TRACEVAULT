@@ -33,7 +33,7 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
 
       - name: Verify the app compiles
-        run: python -m py_compile app.py tracevault/core.py tracevault/db.py
+        run: python -m compileall -q app.py tracevault
 
       - name: Run tests
         run: PYTHONPATH=. python -m pytest -q

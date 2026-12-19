@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 from .db import get_conn, APP_DIR
+from .timeutil import normalize_utc_iso
 
 
 def now_utc():
@@ -303,6 +304,7 @@ def list_findings(case_id):
 def add_event(case_id, title, event_time_utc, description="", timezone_note=""):
     _require_case(case_id)
     title = _required(title, "Olay adı")
+    event_time_utc = normalize_utc_iso(event_time_utc, "Olay zamanı")
     with get_conn() as con:
         cur = con.execute("""INSERT INTO events(case_id,title,event_time_utc,timezone_note,description,created_at)
             VALUES(?,?,?,?,?,?)""", (case_id, title, event_time_utc, timezone_note, description, now_utc()))
